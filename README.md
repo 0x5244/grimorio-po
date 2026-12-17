@@ -4,6 +4,12 @@
 
 Seis modos de estudo em português de Portugal para quem está a aprender Programação por Objetos. Este projeto independente adapta as interpelações do Grimório da Universidade Aberta. A aplicação é gratuita, dispensa conta própria e pode ser usada sem instalar plugins.
 
+## O Grimório em 60 segundos
+
+**Vinte para todos!** A Rita teve 20 e a turma inteira também. Consegues descobrir o erro no código?
+
+https://github.com/user-attachments/assets/562620a3-7773-4728-9911-96944ddb8551
+
 ## Experimentar
 
 Abre o [Sócrates Digital](https://grimorio-po.pages.dev/#socrates), escolhe **Usar exemplo** e lê a pergunta sobre o empréstimo de um livro. Escolhe o modelo e carrega em **Enviar**. Que situação poderia passar despercebida ao teste?
