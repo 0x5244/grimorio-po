@@ -132,3 +132,15 @@ test('página de ligação testa o catálogo e copia o endereço do servidor',as
   assert.match(elements.out.textContent,/Sócrates Digital/);
   assert.equal(elements.check.disabled,false);
 });
+
+test('ícone do Sócrates no MCP e compatibilidade com os clientes anteriores', () => {
+  const icon = {src: 'https://grimorio-po-mcp.vercel.app/socrates.png', mimeType:'image/png', sizes:['256x256']};
+  const png = readFileSync(new URL('../mcp/public/socrates.png',import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[256,256]);
+  const server = dispatch(current('server/discover')).result._meta['io.modelcontextprotocol/serverInfo'];
+  assert.deepEqual(server.icons,[icon]);
+  for (const protocolVersion of versions.slice(1)) {
+    const {serverInfo} = dispatch(rpc('initialize',{protocolVersion})).result;
+    assert.deepEqual(serverInfo.icons,protocolVersion === '2025-11-25' ? [icon] : undefined);
+  }
+});

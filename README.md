@@ -23,7 +23,7 @@ Abre o [Sócrates Digital](https://grimorio-po.pages.dev/#socrates), escolhe **U
 - **No dispositivo.** A primeira utilização do Qwen3 requer a transferência do modelo e de ficheiros auxiliares. Reserva cerca de 0,6 GB para a versão mais pequena ou 1,4 a 1,8 GB para a maior. O desempenho depende do navegador e da memória disponível.
 - **Noutro assistente.** Usa **Só copiar** ou os atalhos para ChatGPT, Claude e Gemini. Revê o texto antes de o colares e enviares. Cada serviço tem condições próprias.
 
-O rodapé inclui instruções para o [plugin do ChatGPT](web/Grimorio-PO-0.1.0.zip) e o [plugin do Claude](web/Grimorio-PO-Claude-0.1.0.zip). Cada ZIP inclui os seis guiões e pode ser importado nas contas que disponibilizem essa opção, sem configurar o MCP. As cópias importadas são independentes da aplicação.
+O rodapé inclui instruções para o [plugin do ChatGPT](web/Grimorio-PO-0.1.2.zip) e o [plugin do Claude](web/Grimorio-PO-Claude-0.1.2.zip). Cada ZIP inclui os seis guiões e pode ser importado nas contas que disponibilizem essa opção, sem configurar o MCP. As cópias importadas são independentes da aplicação.
 
 Se já usas um cliente MCP, adiciona [o servidor remoto](https://grimorio-po-mcp.vercel.app/mcp) com o transporte **Streamable HTTP**, sem autenticação. O cliente pode chamar `listar_modos` e `obter_tutor` ou abrir um dos seis *prompts*. Só precisa de enviar o identificador do modo para obter o guião. A [página de teste](https://grimorio-po-mcp.vercel.app/) permite confirmar a ligação.
 
@@ -49,7 +49,7 @@ O comando compara os ficheiros gerados com as fontes, abre os dois ZIP e verific
 
 1. Edita o ficheiro `SKILL.md` correspondente em [plugins/skills](plugins/skills). Os dois plugins partilham estes ficheiros. Os manifestos estão em [plugin.json](plugins/plugin.json) e [claude.json](plugins/claude.json).
 2. Se precisares de mudar a integração com a Cloudflare, edita [scripts/handler.mjs](scripts/handler.mjs). Para alterar a interface edita diretamente [web/index.html](web/index.html), [web/app.js](web/app.js) e [web/estilo.css](web/estilo.css).
-3. Executa `npm run build` para recriar os ZIP, `web/modos.js`, `web/_worker.js` e `mcp/src/modos.mjs`. Os ZIP têm datas e permissões fixas. A compressão pode variar com a versão de zlib.
+3. Executa `npm run build` para recriar os ZIP, `web/modos.js`, `web/_worker.js` e `mcp/src/modos.mjs`. O ícone dos dois plugins, da aplicação e do MCP vem de [socrates.png](plugins/assets/socrates.png). O comando também copia o favicon e o símbolo do GitHub de `web/` para `mcp/public/`. Os ZIP têm datas e permissões fixas. A compressão pode variar com a versão de zlib.
 4. Executa `npm run check` e revê as alterações. Ao preparar uma nova distribuição, atualiza `SHA256SUMS` depois de validares os ficheiros.
 
 ### Publicar
@@ -67,4 +67,4 @@ O MCP é público. Quando o pedido inclui o cabeçalho `Origin`, o servidor acei
 
 ## Créditos
 
-Os guiões indicam as páginas de origem do [Grimório de interpelações](https://elearning.uab.pt/mod/wiki/view.php?id=1414247), cujo acesso pode exigir autenticação da UAb. A fonte Inter é distribuída com a [SIL Open Font License 1.1](web/inter-OFL.txt).
+Os guiões indicam as páginas de origem do [Grimório de interpelações](https://elearning.uab.pt/mod/wiki/view.php?id=1414247), cujo acesso pode exigir autenticação da UAb. O símbolo do GitHub é o [Octicon mark-github](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), com a licença MIT incluída no [SVG](web/github.svg). A fonte Inter é distribuída com a [SIL Open Font License 1.1](web/inter-OFL.txt).

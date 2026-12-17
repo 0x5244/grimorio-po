@@ -1,6 +1,6 @@
 {
   "name": "grimorio-po-mcp",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Grimório PO em português de Portugal. Servidor MCP de leitura para seis modos de estudo.",
   "private": true,
   "type": "module",

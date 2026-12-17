@@ -26,3 +26,14 @@ test('a formatação mantém os operadores em expressões de Python e C', () => 
   render(target, expression + ' **forte** *ênfase* _texto_ `a * b`');
   assert.equal(paragraph.children.map(c => c.textContent ?? c).join(''), expression + ' forte ênfase texto a * b');
 });
+
+test('o site e o MCP usam o mesmo ícone e ligam ao repositório', () => {
+  for (const folder of ['web','mcp/public']) {
+    const page = readFileSync(new URL('../'+folder+'/index.html',import.meta.url),'utf8');
+    assert.match(page, /rel="icon" href="\/socrates\.png"/);
+    assert.match(page, /<footer\b[^>]*>[\s\S]*href="https:\/\/github\.com\/0x5244\/grimorio-po"[^>]+aria-label="[^"]*GitHub/);
+  }
+  const plugin = name => JSON.parse(readFileSync(new URL('../plugins/'+name+'.json',import.meta.url),'utf8'));
+  const {logo,composerIcon} = plugin('plugin').extensions['com.openai'].interface;
+  assert.deepEqual([logo,composerIcon,plugin('claude').icon],Array(3).fill('./assets/socrates.png'));
+});

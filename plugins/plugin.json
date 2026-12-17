@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grimorio-po",
-  "version": "0.1.0",
-  "description": "Adaptação pessoal do Grimório de interpelações de Programação por Objetos. Explica Python a quem conhece C, acompanha a AF2, questiona decisões e compara alternativas.",
+  "version": "0.1.2",
+  "description": "Adaptação pessoal do Grimório de interpelações de Programação por Objetos. Explica Python a quem conhece C, acompanha a AF2, questiona decisões e compara alternativas. https://grimorio-po.pages.dev/",
   "author": {"name": "Grimório PO · Projeto pessoal"},
   "keywords": ["python", "c", "poo", "tutoria", "pt-PT"],
   "extensions": {
@@ -10,12 +10,12 @@
       "interface": {
         "displayName": "Grimório PO",
         "shortDescription": "Tutores de Python e POO",
-        "longDescription": "Escolhe o Sócrates Digital para questionar uma decisão, o Analista Aristotélico-Estoico para comparar opções ou o Tutor da AF2 para rever um caso procedimental. Também podes explorar código Python a partir de C e preparar um registo da experiência. Adaptação pessoal e não oficial do Grimório de interpelações da Universidade Aberta. Usa os materiais que indicares. Não inclui os documentos da turma nem uma ligação automática ao Moodle.",
+        "longDescription": "Escolhe o Sócrates Digital para questionar uma decisão, o Analista Aristotélico-Estoico para comparar opções ou o Tutor da AF2 para rever um caso procedimental. Também podes explorar código Python a partir de C e preparar um registo da experiência. Adaptação pessoal e não oficial do Grimório de interpelações da Universidade Aberta. Usa os materiais que indicares. Não inclui os documentos da turma nem uma ligação automática ao Moodle.\n\nhttps://grimorio-po.pages.dev/",
         "developerName": "Grimório PO · Projeto pessoal",
         "category": "Education & Research",
         "brandColor": "#2C285D",
-        "composerIcon": "./assets/livro.svg",
-        "logo": "./assets/livro.svg",
+        "composerIcon": "./assets/socrates.png",
+        "logo": "./assets/socrates.png",
         "defaultPrompt": [
           "Sócrates Digital, questiona a minha decisão com base no código que te vou mostrar.",
           "Analista, compara o custo de manter o comportamento atual com o de o alterar nesta entrega.",

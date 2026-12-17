@@ -32,9 +32,10 @@ def outputs():
     if {p.name for p in (PLUGINS / 'skills').iterdir() if p.is_dir()} != set(MODES):
         raise ValueError('Confirma a lista de modos em scripts/build.py.')
     version = json.loads((ROOT / 'package.json').read_bytes())['version']
-    chat = {'plugin.json': (PLUGINS / 'plugin.json').read_bytes(),
-            'assets/livro.svg': (PLUGINS / 'assets/livro.svg').read_bytes()}
-    claude = {'.claude-plugin/plugin.json': (PLUGINS / 'claude.json').read_bytes()}
+    icon = (PLUGINS / 'assets/socrates.png').read_bytes()
+    chat = {'plugin.json': (PLUGINS / 'plugin.json').read_bytes(), 'assets/socrates.png': icon}
+    claude = {'.claude-plugin/plugin.json': (PLUGINS / 'claude.json').read_bytes(),
+              'assets/socrates.png': icon}
     for key, data in (('ChatGPT', chat['plugin.json']), ('Claude', claude['.claude-plugin/plugin.json'])):
         manifest = json.loads(data)
         if manifest['name'] != 'grimorio-po' or manifest['version'] != version:
@@ -61,7 +62,12 @@ def outputs():
 
     modes = ('const instrucoes = ' + json.dumps(scripts, indent=2, ensure_ascii=False) + ';\n').encode()
     client = (WEB / 'app.js').read_text(encoding='utf-8')
+    public = ROOT / 'mcp/public'
     result = {
+        WEB / 'socrates.png': icon,
+        public / 'socrates.png': icon,
+        public / 'favicon.ico': (WEB / 'favicon.ico').read_bytes(),
+        public / 'github.svg': (WEB / 'github.svg').read_bytes(),
         WEB / 'modos.js': modes,
         WEB / '_worker.js': modes + b'\n' + (ROOT / 'scripts/handler.mjs').read_bytes(),
         ROOT / 'mcp/src/modos.mjs': b'export ' + modes,

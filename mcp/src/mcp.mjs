@@ -1,6 +1,10 @@
 import { modos, tools, prompts, guiao } from './catalogo.mjs';
 
-export const info = { name: 'grimorio-po', title: 'Grimório PO', version: '0.1.0' };
+const identity = { name: 'grimorio-po', title: 'Grimório PO', version: '0.1.2' };
+export const info = {
+  ...identity,
+  icons: [{ src: 'https://grimorio-po-mcp.vercel.app/socrates.png', mimeType: 'image/png', sizes: ['256x256'] }]
+};
 export const versions = ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26'];
 const capabilities = { tools: {}, prompts: {} };
 const namespace = 'io.modelcontextprotocol/';
@@ -51,7 +55,8 @@ export function dispatch(message, headers) {
     case 'initialize':
       if (current) break;
       if (typeof params.protocolVersion !== 'string') return invalid();
-      return ok({ protocolVersion: versions.slice(1).includes(params.protocolVersion) ? params.protocolVersion : versions[1], capabilities, serverInfo: info });
+      const protocolVersion = versions.slice(1).includes(params.protocolVersion) ? params.protocolVersion : versions[1];
+      return ok({ protocolVersion, capabilities, serverInfo: protocolVersion === '2025-11-25' ? info : identity });
     case 'server/discover':
       return ok({ supportedVersions: versions, capabilities });
     case 'ping': return ok({});
