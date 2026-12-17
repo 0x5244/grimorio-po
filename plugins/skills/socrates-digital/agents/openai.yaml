@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sócrates Digital"
+  short_description: "Questiona uma decisão com base no teu projeto"
+  default_prompt: "Usa $socrates-digital para questionar uma decisão minha a partir do código e dos testes."
+policy:
+  allow_implicit_invocation: false

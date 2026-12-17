@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6ed">
+<meta name="description" content="Escolhe um dos seis modos do Grimório PO e conversa sobre Programação por Objetos com um modelo gratuito, sem sair da página.">
+<meta name="referrer" content="no-referrer">
+<title>Grimório PO · Programação por Objetos</title>
+<link rel="icon" href="livro.svg" type="image/svg+xml">
+<link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tutores.png" as="image">
+<link rel="stylesheet" href="estilo.css?v=cartoes3">
+<script defer src="modos.js"></script>
+<script defer src="app.js?v=cartoes3"></script>
+</head>
+<body>
+<header class="top">
+<div class="wrap bar">
+<a class="identity" href="#inicio" aria-label="Grimório PO · Início"><img src="livro.svg" alt="" width="58" height="42">Grimório PO</a>
+<nav aria-label="Opções">
+<button id="toggle" aria-expanded="false" aria-controls="links" class="outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+<div id="links">
+<button data-help class="outline">Como usar</button>
+<button id="share" class="outline" aria-label="Partilhar este modo" hidden><svg aria-hidden="true"><use href="icons.svg#i-share"/></svg>Partilhar</button>
+<a class="phoneLink" href="#mcp">Guia MCP</a>
+<button class="phoneLink" id="openPlugin">Plugin para ChatGPT</button>
+<button class="phoneLink" id="openPluginClaude">Plugin para Claude</button>
+</div>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<section id="home" aria-labelledby="welcome">
+<h1 id="welcome" tabindex="-1">Por onde <span>queres</span> <span>começar?</span></h1>
+<div id="choices"></div>
+</section>
+<div id="mode" hidden>
+<a class="back" href="#inicio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Todos os modos</a>
+<article aria-labelledby="name">
+<div class="hero">
+<div class="heroText">
+<div class="eyebrow" id="tag"></div>
+<h1 id="name" tabindex="-1"></h1>
+<p id="description"></p>
+</div>
+<span id="activeArt" class="art" aria-hidden="true"></span>
+</div>
+<div class="editor">
+<section id="conversation" aria-label="Conversa com o tutor" hidden>
+<div class="chatTop"><strong>Conversa</strong><button class="plain" id="clearChat">Limpar conversa</button></div>
+<div id="thread" role="log" tabindex="0" aria-label="Mensagens"></div>
+</section>
+<div class="labelRow">
+<label for="draft"><span id="label">A tua questão</span> <small id="optional">(opcional)</small></label>
+<button class="plain" id="example"><svg aria-hidden="true"><use href="icons.svg#i-star"/></svg><span>Usar exemplo</span></button>
+</div>
+<textarea id="draft" autocomplete="off" spellcheck="false" maxlength="16000" aria-describedby="hint modelNotice"></textarea>
+<div class="below"><span id="hint"></span><button id="preview" class="plain"><svg aria-hidden="true"><use href="icons.svg#i-eye"/></svg>Ver mensagem</button></div>
+<div class="composer">
+<div class="modelPicker">
+<label for="model"><svg aria-hidden="true"><use href="icons.svg#i-star"/></svg> Modelo gratuito</label>
+<div class="pickerBox">
+<select id="model" aria-describedby="modelNotice">
+<optgroup label="Online · Cloudflare">
+<option value="gemma">Gemma 4 · 26B</option>
+<option value="mistral">Mistral Small 3.1 · 24B</option>
+</optgroup>
+<optgroup label="Neste dispositivo · transferência inicial">
+<option value="qwen06">Qwen3 · 0,6B (local)</option>
+<option value="qwen17">Qwen3 · 1,7B (local)</option>
+</optgroup>
+</select>
+<svg aria-hidden="true"><use href="icons.svg#i-down"/></svg>
+</div>
+</div>
+<button class="primary" id="sendChat"><span>Enviar</span><svg aria-hidden="true"><use href="icons.svg#i-send"/></svg></button>
+<button class="outline" id="stopChat" hidden><svg aria-hidden="true"><use href="icons.svg#i-stop"/></svg>Parar</button>
+</div>
+<p class="modelNotice" id="modelNotice">Ao enviar, a Cloudflare processa a tua mensagem e até três trocas anteriores desta conversa. Evita dados pessoais.</p>
+<div id="chatFeedback" role="status" hidden></div>
+<div class="alternatives" role="group" aria-labelledby="externalTitle">
+<div class="externalHeader">
+<strong id="externalTitle">Usar noutro assistente</strong>
+<button class="plain" id="copy"><svg aria-hidden="true"><use href="icons.svg#i-copy"/></svg>Só copiar</button>
+</div>
+<div class="externalChoices">
+<button id="launch"><span>Copiar e abrir no <strong>ChatGPT</strong></span><svg aria-hidden="true"><use href="icons.svg#i-external"/></svg></button>
+<button id="launchClaude"><span>Copiar e abrir no <strong>Claude</strong></span><svg aria-hidden="true"><use href="icons.svg#i-external"/></svg></button>
+<button id="launchGemini"><span>Copiar e abrir no <strong>Gemini</strong></span><svg aria-hidden="true"><use href="icons.svg#i-external"/></svg></button>
+</div>
+<p>Cola a mensagem no novo separador e envia-a.</p>
+</div>
+</div>
+</article>
+<div class="privacy"><svg aria-hidden="true"><use href="icons.svg#i-lock"/></svg><span>Sem registo. O histórico é apagado ao recarregar a página. A IA pode errar.</span></div>
+</div>
+<details class="mcp" id="mcp" hidden>
+<summary>
+<svg aria-hidden="true"><use href="icons.svg#i-code"/></svg>
+<span>Como ligar o Grimório ao teu assistente de IA por MCP</span>
+<svg aria-hidden="true"><use href="icons.svg#i-down"/></svg>
+</summary>
+<div class="mcpGuide">
+<ol>
+<li>Nas definições do teu assistente, adiciona um servidor MCP remoto com o nome <strong>Grimório PO</strong>.</li>
+<li>Cola o endereço abaixo, escolhe o transporte <strong lang="en">Streamable HTTP</strong> e guarda a ligação <strong>sem autenticação</strong>.
+<div class="mcpAddress">
+<code id="mcpUrl">https://grimorio-po-mcp.vercel.app/mcp</code>
+<button type="button" class="outline" id="copyMcp"><svg aria-hidden="true"><use href="icons.svg#i-copy"/></svg>Copiar endereço</button>
+</div>
+</li>
+<li>Numa conversa nova, experimenta pedir «Usa o Sócrates Digital do Grimório PO. Faz-me uma pergunta de cada vez sobre os testes do meu projeto.»</li>
+</ol>
+<p>O acesso ao MCP depende do assistente, do plano e das permissões da conta. Se essa opção não aparecer, podes conversar diretamente nesta página.</p>
+</div>
+</details>
+<noscript>Ativa o JavaScript para escolher um tutor e copiar a mensagem.</noscript>
+</main>
+<footer class="wrap">
+<span>Projeto independente inspirado no <a href="https://elearning.uab.pt/mod/wiki/view.php?id=1414247" target="_blank" rel="noopener noreferrer">Grimório da UAb</a>.</span>
+<div class="plugins">
+<button class="plain" id="plugin"><svg aria-hidden="true"><use href="icons.svg#i-book"/></svg>Plugin para ChatGPT</button>
+<button class="plain" id="pluginClaude"><svg aria-hidden="true"><use href="icons.svg#i-book"/></svg>Plugin para Claude</button>
+</div>
+</footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+<div class="dlgHead"><h2 id="dialogTitle"></h2><button class="plain close" aria-label="Fechar"><svg aria-hidden="true"><use href="icons.svg#i-x"/></svg></button></div>
+<div id="dialogBody"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

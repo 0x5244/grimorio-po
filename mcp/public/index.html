@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/livro.svg"><title>Grimório PO · MCP</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:10vh 24px;max-width:640px;font:1rem/1.55 system-ui;color:#222333;background:#faf9f5}
+small{font-weight:700;color:#68429b;letter-spacing:.1em}h1{font:500 clamp(2.4rem,9vw,4.2rem)/1.1 Georgia,serif;margin:16px 0}
+a{color:#60409b}code{display:block;overflow-wrap:anywhere;padding:16px;border:1px solid #d5cfdf;background:white;border-radius:8px}
+button{color:white;background:#583795;border:0;border-radius:9px;padding:12px 16px;margin:12px 8px 0 0;font:inherit;cursor:pointer}
+button+button{color:#4d307d;background:#eae4f6}output{display:block;min-height:3em;padding-top:12px}footer{margin-top:24px;padding-top:18px;border-top:1px solid #d5cfdf}
+</style>
+<main>
+<small>PROGRAMAÇÃO POR OBJETOS</small>
+<h1>Grimório PO</h1>
+<p>Adiciona este endereço ao teu cliente MCP com o transporte <b>Streamable HTTP</b>. Podes pedir-lhe que use um dos seis modos de estudo.</p>
+<code id="endpoint">/mcp</code>
+<button id="copy">Copiar endereço</button><button id="check">Testar ligação</button>
+<output id="out" role="status"></output>
+<p>O servidor fornece os guiões. A conversa decorre no teu assistente de IA.</p>
+<footer><a href="https://grimorio-po.pages.dev/">Abrir o Grimório sem configurar o MCP →</a></footer>
+</main>
+<script>
+const endpoint=document.getElementById('endpoint'),out=document.getElementById('out');
+endpoint.textContent=new URL('/mcp',location.href).href;
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(endpoint.textContent);out.textContent='Endereço copiado.'}
+  catch{out.textContent='Seleciona o endereço acima e copia-o manualmente.'}
+};
+document.getElementById('check').onclick=async e=>{
+  const button=e.currentTarget;
+  button.disabled=true;out.textContent='A consultar o catálogo…';
+  try{
+    const version='2026-07-28';
+    const result=await fetch('/mcp',{method:'POST',credentials:'omit',signal:AbortSignal.timeout(15000),
+      headers:{'MCP-Protocol-Version':version,'Mcp-Method':'tools/call','Mcp-Name':'listar_modos','Content-Type':'application/json','Accept':'application/json, text/event-stream'},
+      body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'listar_modos',arguments:{},_meta:{'io.modelcontextprotocol/protocolVersion':version,'io.modelcontextprotocol/clientCapabilities':{}}}})});
+    if(!result.ok)throw Error('HTTP '+result.status);
+    const modes=(await result.json()).result.structuredContent.modos;
+    if(modes.length!==6)throw Error();
+    const verify = async (id, method, params={})=>{
+      const check=await fetch('/mcp',{method:'POST',credentials:'omit',signal:AbortSignal.timeout(15000),
+        headers:{'MCP-Protocol-Version':'2025-11-25','Content-Type':'application/json','Accept':'application/json, text/event-stream'},
+        body:JSON.stringify({jsonrpc:'2.0',id,method,params})});
+      if(!check.ok) throw Error();
+      const data=await check.json();
+      if(data.id!==id || !data.result) throw Error();
+      return data.result;
+    };
+    const init=await verify(2,'initialize',{protocolVersion:'2025-11-25',clientInfo:{name:'Grimório',version:'1.0'},capabilities:{}});
+    if(!init.capabilities.tools || !init.capabilities.prompts) throw Error();
+    const [tools,prompts,tutor]=await Promise.all([verify(3,'tools/list'),verify(4,'prompts/list'),verify(5,'tools/call',{name:'obter_tutor',arguments:{modo:modes[0].modo}})]);
+    if(tools.tools?.length!==2 || prompts.prompts?.length!==6 || tutor.isError || !tutor.content[0]?.text?.includes('Sócrates Digital')) throw Error();
+    out.textContent='Ligação confirmada. Duas ferramentas e seis modos disponíveis. '+modes.map(m=>m.titulo).join(' · ');
+  } catch{out.textContent='Não foi possível obter o catálogo. Verifica a publicação do servidor.'}
+  finally{button.disabled=false}
+};
+</script>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "grimorio-po",
+  "displayName": "Grimório PO",
+  "version": "0.1.0",
+  "description": "Seis tutores em português de Portugal para estudar Programação por Objetos, comparar Python e C e registar a experiência de aprendizagem. Projeto independente inspirado no Grimório da UAb.",
+  "author": {
+    "name": "Grimório PO · Projeto pessoal"
+  },
+  "homepage": "https://grimorio-po.pages.dev/",
+  "keywords": [
+    "python",
+    "c",
+    "poo",
+    "tutoria",
+    "pt-PT"
+  ]
+}

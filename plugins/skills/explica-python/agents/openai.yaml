@@ -1,0 +1,6 @@
+interface:
+  display_name: "Explica-me este exemplo"
+  short_description: "Compreende Python a partir do que já sabes de C"
+  default_prompt: "Usa $explica-python para me explicar este exemplo de Python a partir do que aprendi em C."
+policy:
+  allow_implicit_invocation: false

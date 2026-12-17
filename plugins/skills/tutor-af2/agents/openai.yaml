@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tutor de Apoio à AF2"
+  short_description: "Revê a sequência de acontecimentos de um caso da AF2"
+  default_prompt: "Usa $tutor-af2 para verificar se o meu caso demonstra como o problema surge, é corrigido e reaparece."
+policy:
+  allow_implicit_invocation: false

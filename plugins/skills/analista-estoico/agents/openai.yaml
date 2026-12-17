@@ -1,0 +1,6 @@
+interface:
+  display_name: "Analista Aristotélico-Estoico"
+  short_description: "Compara custos, consequências e prioridades"
+  default_prompt: "Usa $analista-estoico para comparar a minha proposta com a opção de a adiar para depois da entrega."
+policy:
+  allow_implicit_invocation: false

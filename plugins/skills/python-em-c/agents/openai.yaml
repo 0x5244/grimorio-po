@@ -1,0 +1,6 @@
+interface:
+  display_name: "Python e C lado a lado"
+  short_description: "Compara Python com C procedimental, linha a linha"
+  default_prompt: "Usa $python-em-c para mostrar este exemplo em Python e em C procedimental lado a lado."
+policy:
+  allow_implicit_invocation: false

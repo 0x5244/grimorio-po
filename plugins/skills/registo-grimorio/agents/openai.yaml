@@ -1,0 +1,6 @@
+interface:
+  display_name: "Registar uma experiência"
+  short_description: "Organiza a tua experiência de utilização de IA"
+  default_prompt: "Usa $registo-grimorio para organizar o meu relato antes de o partilhar com os colegas."
+policy:
+  allow_implicit_invocation: false
