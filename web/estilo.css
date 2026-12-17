@@ -32,7 +32,7 @@ h1[tabindex]:focus{outline:none}
 :is(body[data-mode=python],.choice[data-key=python]){--card:#6eaff9;--x:0%;--y:100%}
 :is(body[data-mode=comparar],.choice[data-key=comparar]){--card:#ffef7a;--x:50%;--y:100%}
 :is(body[data-mode=registo],.choice[data-key=registo]){--card:#fba5d0;--x:100%;--y:100%}
-.art{display:block;aspect-ratio:1;flex:none;background:url(tutores.png) var(--x) var(--y) / 300% 200% no-repeat}
+.art{display:block;aspect-ratio:1;flex:none;background:url(tutores.webp) var(--x) var(--y) / 300% 200% no-repeat}
 .choice{background-color:var(--card);border-radius:clamp(17px,2.1vw,26px);position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:0;aspect-ratio:1.03;width:100%;font-size:clamp(1.4rem,3.65vw,2.7rem);text-align:left;letter-spacing:-.059em;line-height:.96;padding:.56em .57em .65em .62em;color:var(--ink);transition:transform .19s ease}
 .choice:nth-child(-n+3){aspect-ratio:.945}
 .choice strong{font-weight:890;width:6.25em;letter-spacing:inherit;position:relative;overflow-wrap:normal}
