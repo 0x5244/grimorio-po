@@ -73,4 +73,11 @@ O MCP é público. Quando o pedido inclui o cabeçalho `Origin`, o servidor acei
 
 ## Créditos
 
-Os guiões indicam as páginas de origem do [Grimório de interpelações](https://elearning.uab.pt/mod/wiki/view.php?id=1414247), cujo acesso pode exigir autenticação da UAb. O símbolo do GitHub é o [Octicon mark-github](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), com a licença MIT incluída no [SVG](web/github.svg). A fonte Inter é distribuída com a [SIL Open Font License 1.1](web/inter-OFL.txt).
+Agradeço à equipa de [Programação por Objetos](https://guiadoscursos.uab.pt/ucs/programacao-por-objectos/) da Universidade Aberta pelo acompanhamento no ano letivo de 2026/2027.
+
+- **Docentes** — Leonel Morgado e Inês Domingues.
+- **Tutores** — Paulo Quaresma, Ricardo Martins e André Netto.
+
+Os guiões indicam as páginas de origem do [Grimório de interpelações](https://elearning.uab.pt/mod/wiki/view.php?id=1414247), cujo acesso pode exigir autenticação da UAb.
+
+O símbolo do GitHub é o [Octicon mark-github](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), com a licença MIT incluída no [SVG](web/github.svg). A fonte Inter é distribuída com a [SIL Open Font License 1.1](web/inter-OFL.txt).
