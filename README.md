@@ -8,7 +8,14 @@ Seis modos de estudo em português de Portugal para quem está a aprender Progra
 
 **Vinte para todos!** A Rita teve 20 e a turma inteira também. Consegues descobrir o erro no código?
 
+![Vinte para todos! Demonstração dos seis modos do Grimório PO a partir de uma lista de notas partilhada em Python.](docs/grimorio-po.gif)
+
+<details>
+<summary>Ver com som e controlos no navegador (1 min)</summary>
+
 https://github.com/user-attachments/assets/562620a3-7773-4728-9911-96944ddb8551
+
+</details>
 
 ## Experimentar
 
